@@ -86,7 +86,9 @@ export default function Home() {
               ].map(([label, value, color]) => (
                 <div key={label} style={{ background: "white", padding: 22, borderRadius: 12, border: "1px solid #e5eaf0" }}>
                   <div style={{ color: "#64748b", fontSize: 12 }}>{label}</div>
-                  <div style={{ fontSize: 30, fontWeight: 750, color: String(color), marginTop: 12 }}>{value}</div>
+                  <div style={{ fontSize: 30, fontWeight: 750, color: String(color), marginTop: 12 }}>
+  {value}
+</div>
                 </div>
               ))}
             </div>
