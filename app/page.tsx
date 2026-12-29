@@ -77,7 +77,7 @@ export default function Home() {
         {active === "Genel Bakış" && (
           <>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(175px,1fr))", gap: 15, marginBottom: 25 }}>
-             {([
+            {([
   ["Potansiyel Müşteri", leads.length, "#2563eb"],
   ["İlk Temas", leads.filter(x => x.status === "İlk temas").length, "#0891b2"],
   ["Görüşülüyor", leads.filter(x => x.status === "Görüşülüyor").length, "#d97706"],
@@ -86,7 +86,7 @@ export default function Home() {
               ].map(([label, value, color]) => (
                 <div key={label} style={{ background: "white", padding: 22, borderRadius: 12, border: "1px solid #e5eaf0" }}>
                   <div style={{ color: "#64748b", fontSize: 12 }}>{label}</div>
-                  <div style={{ fontSize: 30, fontWeight: 750, color, marginTop: 12 }}>{value}</div>
+                  <div style={{ fontSize: 30, fontWeight: 750, color: String(color), marginTop: 12 }}>{value}</div>
                 </div>
               ))}
             </div>
