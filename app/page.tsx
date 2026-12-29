@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import type { CSSProperties } from "react";
 
 type Lead = {
   name: string;
@@ -9,6 +10,12 @@ type Lead = {
   city: string;
   status: string;
   priority: string;
+};
+
+type Stat = {
+  label: string;
+  value: number;
+  color: CSSProperties["color"];
 };
 
 const menu = [
@@ -22,34 +29,50 @@ const menu = [
   "Araştırma Raporları",
 ];
 
+const initialLeads: Lead[] = [
+  {
+    name: "Örnek Hastane",
+    type: "Hastane",
+    city: "Ankara",
+    status: "İlk temas",
+    priority: "Yüksek",
+  },
+  {
+    name: "Örnek Genetik Laboratuvarı",
+    type: "Laboratuvar",
+    city: "Almatı",
+    status: "Görüşülüyor",
+    priority: "Orta",
+  },
+  {
+    name: "Örnek Onkoloji Merkezi",
+    type: "Onkoloji",
+    city: "Bakü",
+    status: "Teklif aşaması",
+    priority: "Yüksek",
+  },
+];
+
+const buttonStyle: CSSProperties = {
+  background: "#1e3a5f",
+  color: "#ffffff",
+  border: 0,
+  padding: "10px 15px",
+  borderRadius: 7,
+  cursor: "pointer",
+};
+
+const inputStyle: CSSProperties = {
+  padding: 11,
+  border: "1px solid #ccd5e0",
+  borderRadius: 6,
+  minWidth: 120,
+};
+
 export default function Home() {
   const [active, setActive] = useState("Genel Bakış");
   const [search, setSearch] = useState("");
-
-  const [leads, setLeads] = useState<Lead[]>([
-    {
-      name: "Örnek Hastane",
-      type: "Hastane",
-      city: "Ankara",
-      status: "İlk temas",
-      priority: "Yüksek",
-    },
-    {
-      name: "Örnek Genetik Laboratuvarı",
-      type: "Laboratuvar",
-      city: "Almatı",
-      status: "Görüşülüyor",
-      priority: "Orta",
-    },
-    {
-      name: "Örnek Onkoloji Merkezi",
-      type: "Onkoloji",
-      city: "Bakü",
-      status: "Teklif aşaması",
-      priority: "Yüksek",
-    },
-  ]);
-
+  const [leads, setLeads] = useState<Lead[]>(initialLeads);
   const [showForm, setShowForm] = useState(false);
   const [newName, setNewName] = useState("");
   const [newCity, setNewCity] = useState("");
@@ -58,17 +81,15 @@ export default function Home() {
   const addLead = () => {
     if (!newName.trim()) return;
 
-    setLeads([
-      ...leads,
-      {
-        name: newName.trim(),
-        type: newType,
-        city: newCity.trim() || "Belirtilmedi",
-        status: "Yeni kayıt",
-        priority: "Orta",
-      },
-    ]);
+    const newLead: Lead = {
+      name: newName.trim(),
+      type: newType,
+      city: newCity.trim() || "Belirtilmedi",
+      status: "Yeni kayıt",
+      priority: "Orta",
+    };
 
+    setLeads((previous) => [...previous, newLead]);
     setNewName("");
     setNewCity("");
     setNewType("Hastane");
@@ -81,23 +102,27 @@ export default function Home() {
       .includes(search.toLocaleLowerCase("tr"))
   );
 
-  const stats: [string, number, string][] = [
-    ["Potansiyel Müşteri", leads.length, "#2563eb"],
-    [
-      "İlk Temas",
-      leads.filter((x) => x.status === "İlk temas").length,
-      "#0891b2",
-    ],
-    [
-      "Görüşülüyor",
-      leads.filter((x) => x.status === "Görüşülüyor").length,
-      "#d97706",
-    ],
-    [
-      "Teklif Aşaması",
-      leads.filter((x) => x.status === "Teklif aşaması").length,
-      "#059669",
-    ],
+  const stats: Stat[] = [
+    {
+      label: "Potansiyel Müşteri",
+      value: leads.length,
+      color: "#2563eb",
+    },
+    {
+      label: "İlk Temas",
+      value: leads.filter((x) => x.status === "İlk temas").length,
+      color: "#0891b2",
+    },
+    {
+      label: "Görüşülüyor",
+      value: leads.filter((x) => x.status === "Görüşülüyor").length,
+      color: "#d97706",
+    },
+    {
+      label: "Teklif Aşaması",
+      value: leads.filter((x) => x.status === "Teklif aşaması").length,
+      color: "#059669",
+    },
   ];
 
   return (
@@ -115,7 +140,7 @@ export default function Home() {
           width: 255,
           flexShrink: 0,
           background: "#14243b",
-          color: "white",
+          color: "#ffffff",
           padding: 24,
           boxSizing: "border-box",
         }}
@@ -124,13 +149,7 @@ export default function Home() {
           MIKROGEN
         </div>
 
-        <div
-          style={{
-            color: "#9fb3ca",
-            fontSize: 11,
-            letterSpacing: 2,
-          }}
-        >
+        <div style={{ color: "#9fb3ca", fontSize: 11, letterSpacing: 2 }}>
           BUSINESS INTELLIGENCE
         </div>
 
@@ -152,9 +171,8 @@ export default function Home() {
               border: 0,
               borderRadius: 7,
               cursor: "pointer",
-              background:
-                active === item ? "#29496b" : "transparent",
-              color: active === item ? "white" : "#bdc9d7",
+              background: active === item ? "#29496b" : "transparent",
+              color: active === item ? "#ffffff" : "#bdc9d7",
               fontSize: 13,
             }}
           >
@@ -162,24 +180,12 @@ export default function Home() {
           </button>
         ))}
 
-        <div
-          style={{
-            marginTop: 50,
-            color: "#8499b1",
-            fontSize: 11,
-          }}
-        >
+        <div style={{ marginTop: 50, color: "#8499b1", fontSize: 11 }}>
           INDEPENDENT CRM · V1.0
         </div>
       </aside>
 
-      <section
-        style={{
-          flex: 1,
-          padding: 32,
-          minWidth: 0,
-        }}
-      >
+      <section style={{ flex: 1, padding: 32, minWidth: 0 }}>
         <header
           style={{
             display: "flex",
@@ -195,9 +201,7 @@ export default function Home() {
               MIKROGEN / BUSINESS DEVELOPMENT
             </div>
 
-            <h1 style={{ fontSize: 27, margin: "8px 0" }}>
-              {active}
-            </h1>
+            <h1 style={{ fontSize: 27, margin: "8px 0" }}>{active}</h1>
 
             <div style={{ fontSize: 13, color: "#718096" }}>
               Bağımsız İş Geliştirme ve Müşteri Yönetim Sistemi
@@ -214,35 +218,34 @@ export default function Home() {
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns:
-                  "repeat(auto-fit,minmax(175px,1fr))",
+                gridTemplateColumns: "repeat(auto-fit,minmax(175px,1fr))",
                 gap: 15,
                 marginBottom: 25,
               }}
             >
-              {stats.map(([label, value, color]) => (
+              {stats.map((stat) => (
                 <div
-                  key={label}
+                  key={stat.label}
                   style={{
-                    background: "white",
+                    background: "#ffffff",
                     padding: 22,
                     borderRadius: 12,
                     border: "1px solid #e5eaf0",
                   }}
                 >
                   <div style={{ color: "#64748b", fontSize: 12 }}>
-                    {label}
+                    {stat.label}
                   </div>
 
                   <div
                     style={{
                       fontSize: 30,
                       fontWeight: 750,
-                      color: color,
+                      color: stat.color,
                       marginTop: 12,
                     }}
                   >
-                    {value}
+                    {stat.value}
                   </div>
                 </div>
               ))}
@@ -250,7 +253,7 @@ export default function Home() {
 
             <div
               style={{
-                background: "white",
+                background: "#ffffff",
                 padding: 22,
                 borderRadius: 12,
                 border: "1px solid #e5eaf0",
@@ -268,21 +271,14 @@ export default function Home() {
                   lineHeight: 1.8,
                 }}
               >
-                Türkiye ve uluslararası pazarlardaki hastane,
-                hekim, laboratuvar, distribütör, akademik proje
-                ve ihale fırsatlarını tek merkezden takip edin.
+                Türkiye ve uluslararası pazarlardaki hastane, hekim,
+                laboratuvar, distribütör, akademik proje ve ihale
+                fırsatlarını tek merkezden takip edin.
               </p>
 
               <button
                 onClick={() => setActive("Potansiyel Müşteriler")}
-                style={{
-                  background: "#1e3a5f",
-                  color: "white",
-                  border: 0,
-                  padding: "11px 17px",
-                  borderRadius: 7,
-                  cursor: "pointer",
-                }}
+                style={buttonStyle}
               >
                 Müşterileri Görüntüle →
               </button>
@@ -292,7 +288,7 @@ export default function Home() {
 
         <div
           style={{
-            background: "white",
+            background: "#ffffff",
             padding: 22,
             borderRadius: 12,
             border: "1px solid #e5eaf0",
@@ -309,21 +305,12 @@ export default function Home() {
             }}
           >
             <h3 style={{ margin: 0 }}>
-              {active === "Genel Bakış"
-                ? "Son Müşteri Kayıtları"
-                : active}
+              {active === "Genel Bakış" ? "Son Müşteri Kayıtları" : active}
             </h3>
 
             <button
-              onClick={() => setShowForm(!showForm)}
-              style={{
-                background: "#1e3a5f",
-                color: "white",
-                padding: "10px 15px",
-                border: 0,
-                borderRadius: 7,
-                cursor: "pointer",
-              }}
+              onClick={() => setShowForm((previous) => !previous)}
+              style={buttonStyle}
             >
               + Yeni Kayıt
             </button>
@@ -345,36 +332,20 @@ export default function Home() {
                 placeholder="Kurum / müşteri adı"
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
-                style={{
-                  padding: 11,
-                  border: "1px solid #ccd5e0",
-                  borderRadius: 6,
-                  flex: 2,
-                  minWidth: 150,
-                }}
+                style={{ ...inputStyle, flex: 2, minWidth: 150 }}
               />
 
               <input
                 placeholder="Şehir / ülke"
                 value={newCity}
                 onChange={(e) => setNewCity(e.target.value)}
-                style={{
-                  padding: 11,
-                  border: "1px solid #ccd5e0",
-                  borderRadius: 6,
-                  flex: 1,
-                  minWidth: 120,
-                }}
+                style={{ ...inputStyle, flex: 1 }}
               />
 
               <select
                 value={newType}
                 onChange={(e) => setNewType(e.target.value)}
-                style={{
-                  padding: 11,
-                  border: "1px solid #ccd5e0",
-                  borderRadius: 6,
-                }}
+                style={inputStyle}
               >
                 <option>Hastane</option>
                 <option>Hekim</option>
@@ -387,12 +358,8 @@ export default function Home() {
               <button
                 onClick={addLead}
                 style={{
+                  ...buttonStyle,
                   background: "#15803d",
-                  color: "white",
-                  border: 0,
-                  padding: "10px 17px",
-                  borderRadius: 6,
-                  cursor: "pointer",
                 }}
               >
                 Kaydet
@@ -431,24 +398,23 @@ export default function Home() {
                     "Şehir / Ülke",
                     "Satış Durumu",
                     "Öncelik",
-                  ].map((x) => (
-                    <th key={x} style={{ padding: 13 }}>
-                      {x}
+                  ].map((heading) => (
+                    <th key={heading} style={{ padding: 13 }}>
+                      {heading}
                     </th>
                   ))}
                 </tr>
               </thead>
 
               <tbody>
-                {filtered.map((lead, i) => (
+                {filtered.map((lead, index) => (
                   <tr
-                    key={`${lead.name}-${i}`}
+                    key={`${lead.name}-${index}`}
                     style={{ borderBottom: "1px solid #edf0f4" }}
                   >
                     <td style={{ padding: 13, fontWeight: 600 }}>
                       {lead.name}
                     </td>
-
                     <td style={{ padding: 13 }}>{lead.type}</td>
                     <td style={{ padding: 13 }}>{lead.city}</td>
                     <td style={{ padding: 13 }}>{lead.status}</td>
@@ -475,13 +441,7 @@ export default function Home() {
           </div>
         </div>
 
-        <footer
-          style={{
-            marginTop: 25,
-            color: "#94a3b8",
-            fontSize: 11,
-          }}
-        >
+        <footer style={{ marginTop: 25, color: "#94a3b8", fontSize: 11 }}>
           MIKROGEN CRM · Bağımsız İş Geliştirme Platformu
         </footer>
       </section>
